@@ -9,7 +9,7 @@ type Heroes = keyof typeof characters;
 const AboutMe = () => {
     const {heroId = 'luke'} = useParams();
     const context = useContext(Context);
-    const {setValue} = context;
+    const {setValue} = context!;
     const isHeroValid = heroId in characters;
     const [hero, setHero] = useState(() => {
         const hero = JSON.parse(localStorage.getItem(heroId)!);
