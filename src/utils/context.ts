@@ -1,8 +1,9 @@
 import {createContext} from "react";
-import {navItems} from "./constants.ts";
-import type {SWContextValue} from "./types";
+import type {Dispatch, SetStateAction} from "react";
 
-export const SWContext = createContext<SWContextValue>({
-    page: navItems[0],
-    changePage: (page: string) => console.log(page)
-});
+export type SWContextType = {
+    value: string;
+    setValue: Dispatch<SetStateAction<string>>;
+};
+
+export const Context = createContext<SWContextType | null>(null);

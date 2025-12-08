@@ -1,12 +1,15 @@
 import {characters, period_month} from "../utils/constants";
-import {useEffect, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import {useParams} from "react-router";
 import ErrorPage from "./ErrorPage";
+import {Context} from "../utils/context";
 
 type Heroes = keyof typeof characters;
 
 const AboutMe = () => {
     const {heroId = 'luke'} = useParams();
+    const context = useContext(Context);
+    const {setValue} = context;
     const isHeroValid = heroId in characters;
     const [hero, setHero] = useState(() => {
         const hero = JSON.parse(localStorage.getItem(heroId)!);
@@ -14,6 +17,10 @@ const AboutMe = () => {
             return hero.payload;
         }
     });
+
+    useEffect(() => {
+        setValue(heroId);
+    }, [heroId, setValue]);
 
     useEffect(() => {
         if (!hero && isHeroValid) {
